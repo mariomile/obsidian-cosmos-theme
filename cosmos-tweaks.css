@@ -861,6 +861,21 @@ body.is-mobile.theme-dark > *, body.is-mobile.theme-light > * {
   --setting-items-background: transparent;
 }
 
+/* --- Barra del titolo delle pagine Settings (issue #1) ---------------------
+   Obsidian 1.11+ ha dato a ogni pagina delle impostazioni una
+   .setting-page-titlebar con sfondo e ombra propri. Il Baseline pinnato in
+   cosmos-base.css è precedente e non la conosce, quindi sulle superfici scure
+   la barra restava una lastra nera. Stessa correzione di Baseline upstream
+   (svnaxis/obsidian-baseline, commit ff5422f): la barra si fonde nella
+   pagina. Solo con puntatore preciso: su phone vale la resa nativa. */
+@media (hover: hover) and (pointer: fine) {
+  .modal.mod-sidebar-layout .setting-page-titlebar {
+    background-color: transparent;
+    border: none;
+    box-shadow: none;
+  }
+}
+
 /* ==========================================================================
    § UX AUDIT 2026-10-09 — densità su desktop
    ========================================================================== */

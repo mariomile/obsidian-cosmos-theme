@@ -4574,6 +4574,13 @@ body.is-mobile.theme-dark > *, body.is-mobile.theme-light > * {
 .modal.mod-settings {
   --setting-items-background: transparent;
 }
+@media (hover: hover) and (pointer: fine) {
+  .modal.mod-sidebar-layout .setting-page-titlebar {
+    background-color: transparent;
+    border: none;
+    box-shadow: none;
+  }
+}
 @media (pointer: fine) {
   body.metadata-cupertino:not(.metadata-compact) .metadata-container .metadata-property {
     min-height: 0;
