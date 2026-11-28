@@ -4575,10 +4575,8 @@ body.is-mobile.theme-dark > *, body.is-mobile.theme-light > * {
   --setting-items-background: transparent;
 }
 @media (hover: hover) and (pointer: fine) {
-  .modal.mod-sidebar-layout .setting-page-titlebar {
-    background-color: transparent;
-    border: none;
-    box-shadow: none;
+  .modal.mod-sidebar-layout {
+    --settings-background: var(--modal-sidebar-background);
   }
 }
 @media (pointer: fine) {

@@ -862,17 +862,18 @@ body.is-mobile.theme-dark > *, body.is-mobile.theme-light > * {
 }
 
 /* --- Barra del titolo delle pagine Settings (issue #1) ---------------------
-   Obsidian 1.11+ ha dato a ogni pagina delle impostazioni una
-   .setting-page-titlebar con sfondo e ombra propri. Il Baseline pinnato in
-   cosmos-base.css è precedente e non la conosce, quindi sulle superfici scure
-   la barra restava una lastra nera. Stessa correzione di Baseline upstream
-   (svnaxis/obsidian-baseline, commit ff5422f): la barra si fonde nella
-   pagina. Solo con puntatore preciso: su phone vale la resa nativa. */
+   Da Obsidian 1.11 ogni pagina delle impostazioni ha una
+   .setting-page-titlebar sticky, dipinta con --settings-background (in
+   app.css vale var(--modal-background)) più un'ombra dello stesso colore che
+   sfuma il contenuto che le scorre sotto. Il Baseline pinnato è precedente e
+   dipinge il pannello con --modal-sidebar-background: sulle superfici scure
+   di Cosmos i due colori divergono e la barra restava una lastra nera.
+   Scoped Token Override, non vernice: nello scope del modal il token della
+   barra prende il colore del pannello, così barra e ombra restano opache
+   (niente testo che scorre visibile sotto il titolo) e combaciano. */
 @media (hover: hover) and (pointer: fine) {
-  .modal.mod-sidebar-layout .setting-page-titlebar {
-    background-color: transparent;
-    border: none;
-    box-shadow: none;
+  .modal.mod-sidebar-layout {
+    --settings-background: var(--modal-sidebar-background);
   }
 }
 
